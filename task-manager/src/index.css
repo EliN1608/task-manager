@@ -56,12 +56,13 @@ body {
 }
 .page-header h1 {
   margin: 0;
-  font-size: 1.9rem;
+  font-size: 3.5rem;
   letter-spacing: -0.01em;
 }
 .subtitle {
   margin: 0.35rem 0 0;
   color: rgba(230, 238, 243, 0.85);
+  font-size: 1.25rem;
   font-weight: 400;
 }
 
@@ -86,7 +87,7 @@ body {
 }
 .card-title {
   margin: 0 0 0.6rem 0;
-  font-size: 1.05rem;
+  font-size: 30px;
   color: #ffffff;
   font-weight: 600;
 }
@@ -94,8 +95,16 @@ body {
   min-height: 72px;
 }
 
+.card--add .card-body {
+  min-height: 0;
+}
+
+.card--add {
+  padding-bottom: 1rem;
+}
+
 .counter-badge {
-  display: inline-block;
+  align-items: right;
   padding: 0.25rem 0.6rem;
   font-size: 0.85rem;
   font-weight: 600;
@@ -108,7 +117,7 @@ body {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
 }
 .newtask-input {
   flex: 1;
@@ -137,16 +146,21 @@ body {
 
 .tasks-topbar {
   display: flex;
-  gap: 1rem;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.5rem;
+  align-items: center;
+  gap: 12px;
+}
+
+.tasks-topbar-left {
+  display: flex;
+  align-items: center;
 }
 
 .tasks-topbar-right {
   display: flex;
-  gap: 1rem;
   align-items: center;
+  gap: 10px;
+  margin-left: auto; /* דוחף את הקבוצה לימין */
 }
 
 .clear-completed-btn {
@@ -276,7 +290,24 @@ body {
   width: 100%;
 }
 
+.edit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.edit-row .task-action {
+  flex: 0 0 auto;
+}
+
+.edit-row .task-edit-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .task-edit-input {
+  direction: rtl;
   width: 100%;
   padding: 0.6rem 0.75rem;
   border-radius: 8px;

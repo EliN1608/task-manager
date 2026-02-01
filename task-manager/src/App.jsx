@@ -1,75 +1,73 @@
-import { useState, useEffect } from 'react'
-import TaskCounter from './components/TaskCounter.jsx'
-import NewTask from './components/NewTask.jsx'
-import TaskSection from './components/TaskSection.jsx'
+import { useState, useEffect } from "react";
+import TaskCounter from "./components/TaskCounter.jsx";
+import NewTask from "./components/NewTask.jsx";
+import TaskSection from "./components/TaskSection.jsx";
 
-const STORAGE_KEY = 'tasks_v1'
+const STORAGE_KEY = "tasks_v1";
 
 function App() {
   const [tasks, setTasks] = useState(() => {
     try {
-      const stored = localStorage.getItem(STORAGE_KEY)
-      if (!stored) return []
-      const parsed = JSON.parse(stored)
-      return Array.isArray(parsed) ? parsed : []
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) return [];
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
-      return []
+      return [];
     }
-  })
-  const [filter, setFilter] = useState('all')
+  });
+  const [filter, setFilter] = useState("all");
 
   // Persist tasks to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     } catch {
       // Silently fail if localStorage is unavailable
     }
-  }, [tasks])
+  }, [tasks]);
 
   // Handlers
   const addTask = (text) => {
     const newTask = {
       id: crypto.randomUUID(),
       text,
-      completed: false
-    }
-    setTasks([...tasks, newTask])
-  }
+      completed: false,
+    };
+    setTasks([...tasks, newTask]);
+  };
 
   const toggleTask = (id) => {
     setTasks(
       tasks.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
-    )
-  }
+        task.id === id ? { ...task, completed: !task.completed } : task,
+      ),
+    );
+  };
 
   const updateTask = (id, newText) => {
     setTasks(
-      tasks.map((task) =>
-        task.id === id ? { ...task, text: newText } : task
-      )
-    )
-  }
+      tasks.map((task) => (task.id === id ? { ...task, text: newText } : task)),
+    );
+  };
 
   const deleteTask = (id) => {
-    setTasks(tasks.filter((task) => task.id !== id))
-  }
+    setTasks(tasks.filter((task) => task.id !== id));
+  };
 
   const clearCompleted = () => {
-    setTasks(tasks.filter((task) => !task.completed))
-  }
+    setTasks(tasks.filter((task) => !task.completed));
+  };
 
   // Derived state
   const visibleTasks =
-    filter === 'completed'
+    filter === "completed"
       ? tasks.filter((t) => t.completed)
-      : filter === 'active'
+      : filter === "active"
         ? tasks.filter((t) => !t.completed)
-        : tasks
+        : tasks;
 
-  const activeCount = tasks.filter((t) => !t.completed).length
+  const activeCount = tasks.filter((t) => !t.completed).length;
 
   return (
     <div className="app-root">
@@ -79,10 +77,11 @@ function App() {
       </header>
 
       <main className="container" role="main">
-        <section className="card" aria-labelledby="add-task-title">
-          <h2 id="add-task-title" className="card-title">Add Task</h2>
+        <section className="card card--add" aria-labelledby="add-task-title">
+          <h2 id="add-task-title" className="card-title">
+            Add Task
+          </h2>
           <NewTask onAdd={addTask} />
-          <div className="card-body" />
         </section>
 
         <TaskSection
@@ -98,7 +97,7 @@ function App() {
         />
       </main>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
