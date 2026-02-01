@@ -1,5 +1,6 @@
 import TaskCounter from './components/TaskCounter.jsx'
 import NewTask from './components/NewTask.jsx'
+import FilterBar from './components/FilterBar.jsx'
 
 function App() {
   return (
@@ -18,7 +19,10 @@ function App() {
 
         <section className="card" aria-labelledby="tasks-title">
           <h2 id="tasks-title" className="card-title">Tasks</h2>
-          <TaskCounter activeCount={0} />
+          <div className="tasks-topbar">
+            <FilterBar currentFilter={"all"} onChange={() => {}} />
+            <TaskCounter activeCount={0} />
+          </div>
           <div className="card-body" />
         </section>
       </main>

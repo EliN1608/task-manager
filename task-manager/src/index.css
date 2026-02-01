@@ -134,6 +134,45 @@ body {
 .newtask-button:hover {
   transform: translateY(-1px);
 }
+
+.tasks-topbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.segmented-button {
+  border: none;
+  background: transparent;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  min-height: 36px;
+  font-weight: 600;
+  color: rgba(230, 238, 243, 0.9);
+  cursor: pointer;
+}
+
+.segmented-button:focus {
+  outline: 3px solid rgba(142, 161, 255, 0.12);
+}
+
+.segmented-button.active {
+  background: rgba(142, 161, 255, 0.18);
+  color: #fff;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05) inset;
+}
+
 /* Keep accessible button styles */
 button {
   border-radius: 8px;
