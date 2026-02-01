@@ -236,6 +236,22 @@ body {
   text-decoration: line-through;
 }
 
+/* Task list */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state {
+  color: rgba(255, 255, 255, 0.85);
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  font-style: italic;
+}
+
 /* Keep accessible button styles */
 button {
   border-radius: 8px;
