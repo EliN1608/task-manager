@@ -57,6 +57,10 @@ function App() {
     setTasks(tasks.filter((task) => task.id !== id))
   }
 
+  const clearCompleted = () => {
+    setTasks(tasks.filter((task) => !task.completed))
+  }
+
   // Derived state
   const visibleTasks =
     filter === 'completed'
@@ -85,10 +89,12 @@ function App() {
           tasks={visibleTasks}
           currentFilter={filter}
           activeCount={activeCount}
+          completedCount={tasks.filter((t) => t.completed).length}
           onFilterChange={setFilter}
           onToggle={toggleTask}
           onDelete={deleteTask}
           onUpdate={updateTask}
+          onClearCompleted={clearCompleted}
         />
       </main>
     </div>

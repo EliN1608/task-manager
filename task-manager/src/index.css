@@ -143,6 +143,37 @@ body {
   margin-bottom: 0.5rem;
 }
 
+.tasks-topbar-right {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.clear-completed-btn {
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 107, 107, 0.15);
+  color: rgba(255, 180, 180, 0.95);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    opacity 200ms,
+    transform 160ms;
+}
+
+.clear-completed-btn:hover:not(:disabled) {
+  background: rgba(255, 107, 107, 0.08);
+  border-color: rgba(255, 107, 107, 0.25);
+  transform: translateY(-1px);
+}
+
+.clear-completed-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .segmented {
   display: inline-flex;
   gap: 0.25rem;
