@@ -104,7 +104,36 @@ body {
   border-radius: 999px;
   border: 1px solid rgba(142, 161, 255, 0.16);
 }
-
+.newtask-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.newtask-input {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: inherit;
+  font: inherit;
+}
+.newtask-input:focus {
+  outline: 3px solid rgba(142,161,255,0.12);
+}
+.newtask-button {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(142,161,255,0.16);
+  background: rgba(142,161,255,0.12);
+  color: #eef4ff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.newtask-button:hover {
+  transform: translateY(-1px);
+}
 /* Keep accessible button styles */
 button {
   border-radius: 8px;

@@ -1,4 +1,5 @@
 import TaskCounter from './components/TaskCounter.jsx'
+import NewTask from './components/NewTask.jsx'
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <main className="container" role="main">
         <section className="card" aria-labelledby="add-task-title">
           <h2 id="add-task-title" className="card-title">Add Task</h2>
+          <NewTask onAdd={() => {}} />
           <div className="card-body" />
         </section>
 
