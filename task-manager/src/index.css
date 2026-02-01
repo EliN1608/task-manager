@@ -213,6 +213,18 @@ body {
   background: rgba(255, 255, 255, 0.02);
 }
 
+.task-action.save {
+  background: rgba(76, 175, 80, 0.1);
+  border-color: rgba(76, 175, 80, 0.2);
+  color: #a8e6a8;
+}
+
+.task-action.cancel {
+  background: rgba(255, 152, 0, 0.1);
+  border-color: rgba(255, 152, 0, 0.2);
+  color: #ffb366;
+}
+
 .task-main {
   display: flex;
   gap: 0.75rem;
@@ -223,6 +235,27 @@ body {
 .task-checkbox input {
   width: 18px;
   height: 18px;
+}
+
+.task-edit-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.task-edit-input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(142, 161, 255, 0.2);
+  background: rgba(142, 161, 255, 0.06);
+  color: inherit;
+  font: inherit;
+}
+
+.task-edit-input:focus {
+  outline: 3px solid rgba(142, 161, 255, 0.18);
 }
 
 .task-text {
