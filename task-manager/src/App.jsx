@@ -1,11 +1,31 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import TaskCounter from './components/TaskCounter.jsx'
 import NewTask from './components/NewTask.jsx'
 import TaskSection from './components/TaskSection.jsx'
 
+const STORAGE_KEY = 'tasks_v1'
+
 function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY)
+      if (!stored) return []
+      const parsed = JSON.parse(stored)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  })
   const [filter, setFilter] = useState('all')
+
+  // Persist tasks to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+    } catch {
+      // Silently fail if localStorage is unavailable
+    }
+  }, [tasks])
 
   // Handlers
   const addTask = (text) => {
