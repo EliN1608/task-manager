@@ -1,3 +1,5 @@
+import TaskCounter from './components/TaskCounter.jsx'
+
 function App() {
   return (
     <div className="app-root">
@@ -14,6 +16,7 @@ function App() {
 
         <section className="card" aria-labelledby="tasks-title">
           <h2 id="tasks-title" className="card-title">Tasks</h2>
+          <TaskCounter activeCount={0} />
           <div className="card-body" />
         </section>
       </main>
