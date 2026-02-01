@@ -61,8 +61,8 @@ function TaskItem({ task, onToggle, onDelete, onUpdate }) {
   return (
     <div className="task-card">
       <div className="task-actions">
-        <button type="button" className="task-action edit" onClick={handleEditClick} aria-label="Edit task">✏️ Edit</button>
         <button type="button" className="task-action delete" onClick={handleDelete} aria-label="Delete task">🗑️ Delete</button>
+        <button type="button" className="task-action edit" onClick={handleEditClick} aria-label="Edit task">✏️ Edit</button>
       </div>
 
       <div className="task-main">

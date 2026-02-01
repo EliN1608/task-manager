@@ -223,10 +223,11 @@ body {
 
 .task-actions {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   align-items: center;
-  min-width: 88px;
+  justify-content: flex-start;
 }
 .task-action {
   padding: 0.35rem 0.6rem;
