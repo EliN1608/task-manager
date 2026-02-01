@@ -36,6 +36,7 @@ function TaskSection({
       <div className="card-body">
         <TaskList
           tasks={tasks}
+          currentFilter={currentFilter}
           onToggle={onToggle}
           onDelete={onDelete}
           onUpdate={onUpdate}
