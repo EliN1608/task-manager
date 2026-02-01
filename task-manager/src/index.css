@@ -4,8 +4,7 @@
   font-weight: 400;
 
   color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color: rgba(255, 255, 255, 0.92);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -13,28 +12,89 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Links */
 a {
   font-weight: 500;
-  color: #646cff;
+  color: #8ea1ff;
   text-decoration: inherit;
 }
 a:hover {
-  color: #535bf2;
+  color: #b6c6ff;
 }
 
+/* Page background and centering */
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    1200px 600px at 10% 10%,
+    #071226 0%,
+    #061018 20%,
+    #020409 100%
+  );
+  color: inherit;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+/* Centered content container */
+.container {
+  width: 100%;
+  max-width: 860px;
+  padding: 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
+.page-header {
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+}
+.subtitle {
+  margin: 0.35rem 0 0;
+  color: rgba(230, 238, 243, 0.85);
+  font-weight: 400;
+}
+
+/* Glass-like card */
+.card {
+  width: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+.card + .card {
+  margin-top: 0.5rem;
+}
+.card-title {
+  margin: 0 0 0.6rem 0;
+  font-size: 1.05rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+.card-body {
+  min-height: 72px;
+}
+
+/* Keep accessible button styles */
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -42,12 +102,16 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: rgba(255, 255, 255, 0.03);
+  color: inherit;
   cursor: pointer;
-  transition: border-color 0.25s;
+  transition:
+    border-color 0.25s,
+    transform 0.12s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: rgba(142, 161, 255, 0.25);
+  transform: translateY(-1px);
 }
 button:focus,
 button:focus-visible {
@@ -57,12 +121,18 @@ button:focus-visible {
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
-    background-color: #ffffff;
   }
-  a:hover {
-    color: #747bff;
+  body {
+    background: linear-gradient(180deg, #f6f8fb 0%, #eef2f7 100%);
   }
-  button {
-    background-color: #f9f9f9;
+  .card {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.8),
+      rgba(255, 255, 255, 0.9)
+    );
+    border: 1px solid rgba(13, 26, 50, 0.04);
+    box-shadow: 0 6px 18px rgba(10, 20, 40, 0.06);
+    color: #0b1726;
   }
 }
